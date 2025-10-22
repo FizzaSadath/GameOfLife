@@ -8,10 +8,16 @@ type Grid struct {
 }
 
 func NewGrid(size uint) Grid {
-	return Grid{
-		size: uint(size),
-		data: make([][]bool, size),
+	grid := Grid{
+		size: size,
+		data: make([][]bool, size), // create outer slice
 	}
+
+	for i := range grid.data {
+		grid.data[i] = make([]bool, size) //creates inner slice
+	}
+
+	return grid
 }
 func countAliveNeighbours(size uint, x uint, y uint) uint {
 	return 0
@@ -27,7 +33,8 @@ func Display(g Grid) string {
 }
 func main() {
 	fmt.Println("Welcome to Game of Life!")
-	grid := NewGrid(10)
+	grid := NewGrid(3)
+	//fmt.Print(grid.data)
 	//Initialize alive cells
 	fmt.Print(Display(grid))
 
