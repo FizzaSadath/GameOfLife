@@ -68,20 +68,22 @@ func runGeneration(grid Grid) Grid {
 	ret := grid
 	for i := range grid.size {
 		for j := range grid.size {
+			// 	Any live cell with fewer than two live neighbors dies (underpopulation).
 			if grid.data[i][j] && countAliveNeighbours(grid, uint(i), uint(j)) < uint(2) {
 				ret.data[i][j] = false
 			}
+			// Any live cell with two or three live neighbors lives on.
+			if grid.data[i][j] && countAliveNeighbours(grid, uint(i), uint(j)) == uint(2) || countAliveNeighbours(grid, uint(i), uint(j)) == uint(3) {
+				continue
+			}
 		}
+
+		// Any live cell with more than three live neighbors dies (overpopulation).
+
+		// Any dead cell with exactly three live neighbors becomes alive (reproduction).
+
 	}
 	return ret
-	// 	Any live cell with fewer than two live neighbors dies (underpopulation).
-
-	// Any live cell with two or three live neighbors lives on.
-
-	// Any live cell with more than three live neighbors dies (overpopulation).
-
-	// Any dead cell with exactly three live neighbors becomes alive (reproduction).
-
 }
 func Display(grid Grid) string {
 	result := ""
@@ -98,6 +100,7 @@ func Display(grid Grid) string {
 	}
 	return result
 }
+
 func main() {
 	fmt.Println("Welcome to Game of Life!")
 	grid := NewGrid(3)
