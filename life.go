@@ -7,7 +7,7 @@ type Grid struct {
 	data [][]bool
 }
 
-func NewGrid(size uint) Grid {
+func NewGrid(size uint, live ...int) Grid {
 	grid := Grid{
 		size: size,
 		data: make([][]bool, size), // create outer slice
@@ -15,6 +15,11 @@ func NewGrid(size uint) Grid {
 
 	for i := range grid.data {
 		grid.data[i] = make([]bool, size) //creates inner slice
+	}
+	for i := 0; i < len(live); i += 2 {
+		x := live[i]
+		y := live[i+1]
+		grid.data[x][y] = true
 	}
 
 	return grid
