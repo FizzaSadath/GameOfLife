@@ -198,3 +198,35 @@ func TestCountLeftEdge(t *testing.T) {
 		t.Errorf("Expected %d but got %d!\n", expected, actual)
 	}
 }
+func TestCountBottomEdge(t *testing.T) {
+	grid := NewGrid(4, 3, 0)
+	actual := countAliveNeighbours(grid, 3, 1)
+	expected := uint(1)
+	if actual != expected {
+		t.Errorf("Expected %d but got %d!\n", expected, actual)
+	}
+	grid = NewGrid(4, 3, 0, 3, 2)
+	actual = countAliveNeighbours(grid, 3, 1)
+	expected = uint(2)
+	if actual != expected {
+		t.Errorf("Expected %d but got %d!\n", expected, actual)
+	}
+	grid = NewGrid(4, 3, 0, 3, 2, 2, 0)
+	actual = countAliveNeighbours(grid, 3, 1)
+	expected = uint(3)
+	if actual != expected {
+		t.Errorf("Expected %d but got %d!\n", expected, actual)
+	}
+	grid = NewGrid(4, 3, 0, 3, 2, 2, 0, 2, 1)
+	actual = countAliveNeighbours(grid, 3, 1)
+	expected = uint(4)
+	if actual != expected {
+		t.Errorf("Expected %d but got %d!\n", expected, actual)
+	}
+	grid = NewGrid(4, 3, 0, 3, 2, 2, 0, 2, 1, 2, 2)
+	actual = countAliveNeighbours(grid, 3, 1)
+	expected = uint(5)
+	if actual != expected {
+		t.Errorf("Expected %d but got %d!\n", expected, actual)
+	}
+}
