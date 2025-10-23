@@ -19,7 +19,11 @@ func NewGrid(size uint) Grid {
 
 	return grid
 }
-func countAliveNeighbours(size uint, x uint, y uint) uint {
+func countAliveNeighbours(grid Grid, x uint, y uint) uint {
+	count := 0
+	if grid.size == 1 {
+		return uint(count)
+	}
 	return 0
 }
 func runGeneration(g Grid) Grid {
