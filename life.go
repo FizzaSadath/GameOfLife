@@ -82,9 +82,11 @@ func runGeneration(grid Grid) Grid {
 			if grid.data[i][j] && aliveNeighbours > uint(3) {
 				ret.data[i][j] = false
 			}
+			// Any dead cell with exactly three live neighbors becomes alive (reproduction).
+			if !grid.data[i][j] && aliveNeighbours == uint(3) {
+				ret.data[i][j] = true
+			}
 		}
-
-		// Any dead cell with exactly three live neighbors becomes alive (reproduction).
 
 	}
 	return ret
