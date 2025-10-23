@@ -61,11 +61,27 @@ func countAliveNeighbours(grid Grid, x uint, y uint) uint {
 	}
 	return b2i(grid.data[x-1][y-1]) + b2i(grid.data[x-1][y]) + b2i(grid.data[x-1][y+1]) + b2i(grid.data[x][y-1]) + b2i(grid.data[x][y+1]) + b2i(grid.data[x+1][y-1]) + b2i(grid.data[x+1][y]) + b2i(grid.data[x+1][y+1])
 }
-func runGeneration(g Grid) Grid {
+func runGeneration(grid Grid) Grid {
 	//for each cell
 	//count no.of alive neighbours
 	//check for 4 rules
-	return g
+	ret := grid
+	for i := range grid.size {
+		for j := range grid.size {
+			if grid.data[i][j] && countAliveNeighbours(grid, uint(i), uint(j)) < uint(2) {
+				ret.data[i][j] = false
+			}
+		}
+	}
+	return ret
+	// 	Any live cell with fewer than two live neighbors dies (underpopulation).
+
+	// Any live cell with two or three live neighbors lives on.
+
+	// Any live cell with more than three live neighbors dies (overpopulation).
+
+	// Any dead cell with exactly three live neighbors becomes alive (reproduction).
+
 }
 func Display(grid Grid) string {
 	result := ""
