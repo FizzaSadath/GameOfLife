@@ -14,5 +14,20 @@ func TestNewGrid(t *testing.T) {
 		if len(grid.data[i]) != 3 {
 			t.Errorf("Expected 3 but got %d\n", len(grid.data[i]))
 		}
+		for j := 0; j < int(grid.size); j++ {
+			if grid.data[i][j] {
+				t.Errorf("Expected false but got true!\n")
+			}
+		}
+	}
+}
+func TestDisplay(t *testing.T) {
+	grid := NewGrid(2)
+	grid.data[0][0] = true
+	grid.data[1][1] = true
+	actual := Display(grid)
+	expected := "*   \n  * "
+	if actual != expected {
+		t.Errorf("Expected %s but got %s!\n", expected, actual)
 	}
 }
