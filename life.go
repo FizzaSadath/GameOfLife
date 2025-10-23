@@ -28,20 +28,34 @@ func runGeneration(g Grid) Grid {
 	//check for 4 rules
 	return g
 }
-func Display(g Grid) string {
-	return "hello"
+func Display(grid Grid) string {
+	result := ""
+	for i := 0; i < int(grid.size); i++ {
+		for j := 0; j < int(grid.size); j++ {
+			if grid.data[i][j] {
+				result += "* "
+			} else {
+				result += ". "
+			}
+		}
+		result += "\n"
+
+	}
+	return result
 }
 func main() {
 	fmt.Println("Welcome to Game of Life!")
 	grid := NewGrid(3)
-	//fmt.Print(grid.data)
+	grid.data[0][0] = true
+	grid.data[2][2] = true
+	fmt.Println(grid.data)
 	//Initialize alive cells
 	fmt.Print(Display(grid))
 
-	for {
+	// for {
 
-		nextGeneration := runGeneration(grid)
-		fmt.Print(Display(nextGeneration))
-		//sleep
-	}
+	// 	nextGeneration := runGeneration(grid)
+	// 	fmt.Print(Display(nextGeneration))
+	// 	//sleep
+	// }
 }
