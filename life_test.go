@@ -18,7 +18,7 @@ func TestNewGrid(t *testing.T) {
 			t.Errorf("Expected 3 but got %d\n", len(grid.data[i]))
 		}
 		for j := 0; j < int(grid.size); j++ {
-			if i == 0 && j == 0 || i == 0 && j == 1 { //true cells
+			if (i == 0 && j == 0) || (i == 0 && j == 1) { //true cells
 				if !grid.data[i][j] {
 					t.Errorf("Expected true but got false!\n")
 				}
@@ -65,6 +65,28 @@ func TestCountCornerTopLeft(t *testing.T) {
 	}
 	grid = NewGrid(4, 0, 0, 0, 1, 1, 1, 1, 0)
 	actual = countAliveNeighbours(grid, 0, 0)
+	expected = uint(3)
+	if actual != expected {
+		t.Errorf("Expected %d but got %d!\n", expected, actual)
+	}
+
+}
+
+func TestCountCornerTopRight(t *testing.T) {
+	grid := NewGrid(4, 0, 2)
+	actual := countAliveNeighbours(grid, 0, 3)
+	expected := uint(1)
+	if actual != expected {
+		t.Errorf("Expected %d but got %d!\n", expected, actual)
+	}
+	grid = NewGrid(4, 0, 2, 1, 2)
+	actual = countAliveNeighbours(grid, 0, 3)
+	expected = uint(2)
+	if actual != expected {
+		t.Errorf("Expected %d but got %d!\n", expected, actual)
+	}
+	grid = NewGrid(4, 0, 2, 1, 2, 1, 3)
+	actual = countAliveNeighbours(grid, 0, 3)
 	expected = uint(3)
 	if actual != expected {
 		t.Errorf("Expected %d but got %d!\n", expected, actual)
