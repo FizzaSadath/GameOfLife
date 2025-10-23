@@ -113,3 +113,24 @@ func TestCountCornerBottomLeft(t *testing.T) {
 	}
 
 }
+func TestCountCornerBottomRight(t *testing.T) {
+	grid := NewGrid(4, 3, 2)
+	actual := countAliveNeighbours(grid, 3, 3)
+	expected := uint(1)
+	if actual != expected {
+		t.Errorf("Expected %d but got %d!\n", expected, actual)
+	}
+	grid = NewGrid(4, 3, 2, 2, 3)
+	actual = countAliveNeighbours(grid, 3, 3)
+	expected = uint(2)
+	if actual != expected {
+		t.Errorf("Expected %d but got %d!\n", expected, actual)
+	}
+	grid = NewGrid(4, 3, 2, 2, 3, 2, 2)
+	actual = countAliveNeighbours(grid, 3, 3)
+	expected = uint(3)
+	if actual != expected {
+		t.Errorf("Expected %d but got %d!\n", expected, actual)
+	}
+
+}
