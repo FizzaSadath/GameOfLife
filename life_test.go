@@ -32,9 +32,7 @@ func TestNewGrid(t *testing.T) {
 
 }
 func TestDisplay(t *testing.T) {
-	grid := NewGrid(2)
-	grid.data[0][0] = true
-	grid.data[1][1] = true
+	grid := NewGrid(2, 0, 0, 1, 1)
 	actual := Display(grid)
 	expected := "* . \n. * \n"
 	fmt.Println(expected)
@@ -51,12 +49,23 @@ func TestCountSingleGrid(t *testing.T) {
 	}
 
 }
+
 func TestCountCornerTopLeft(t *testing.T) {
-	grid := NewGrid(4)
-	grid.data[0][0] = true
-	grid.data[0][1] = true
+	grid := NewGrid(4, 0, 0, 0, 1)
 	actual := countAliveNeighbours(grid, 0, 0)
 	expected := uint(1)
+	if actual != expected {
+		t.Errorf("Expected %d but got %d!\n", expected, actual)
+	}
+	grid = NewGrid(4, 0, 0, 0, 1, 1, 1)
+	actual = countAliveNeighbours(grid, 0, 0)
+	expected = uint(2)
+	if actual != expected {
+		t.Errorf("Expected %d but got %d!\n", expected, actual)
+	}
+	grid = NewGrid(4, 0, 0, 0, 1, 1, 1, 1, 0)
+	actual = countAliveNeighbours(grid, 0, 0)
+	expected = uint(3)
 	if actual != expected {
 		t.Errorf("Expected %d but got %d!\n", expected, actual)
 	}
