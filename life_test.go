@@ -316,16 +316,24 @@ func TestCountMiddleCell(t *testing.T) {
 func TestRule1(t *testing.T) { // 	Any live cell with fewer than two live neighbors dies (underpopulation).
 	grid := NewGrid(4, 1, 1, 0, 0)
 	actualNewGrid := runGeneration(grid)
-	expectedNewGrid := NewGrid(4, 0, 0)
-	if reflect.DeepEqual(actualNewGrid, expectedNewGrid) {
+	expectedNewGrid := NewGrid(4)
+	if !reflect.DeepEqual(actualNewGrid, expectedNewGrid) {
 		t.Errorf("Expected %v but got %v!\n", expectedNewGrid, actualNewGrid)
 	}
 }
 func TestRule2(t *testing.T) { // Any live cell with two or three live neighbors lives on.
 	grid := NewGrid(4, 1, 1, 0, 0, 2, 0, 2, 1)
 	actualNewGrid := runGeneration(grid)
-	expectedNewGrid := NewGrid(4, 1, 1, 0, 0, 2, 0, 2, 1)
-	if reflect.DeepEqual(actualNewGrid, expectedNewGrid) {
+	expectedNewGrid := NewGrid(4, 1, 1, 2, 0, 2, 1)
+	if !reflect.DeepEqual(actualNewGrid, expectedNewGrid) {
+		t.Errorf("Expected %v but got %v!\n", expectedNewGrid, actualNewGrid)
+	}
+}
+func TestRule3(t *testing.T) { // Any live cell with more than three live neighbors dies (overpopulation).
+	grid := NewGrid(4, 1, 1, 0, 0, 2, 0, 2, 1, 2, 2)
+	actualNewGrid := runGeneration(grid)
+	expectedNewGrid := NewGrid(4, 2, 0, 2, 1, 2, 2)
+	if !reflect.DeepEqual(actualNewGrid, expectedNewGrid) {
 		t.Errorf("Expected %v but got %v!\n", expectedNewGrid, actualNewGrid)
 	}
 }
