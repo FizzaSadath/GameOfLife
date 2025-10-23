@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"reflect"
 	"testing"
 )
 
@@ -310,5 +311,13 @@ func TestCountMiddleCell(t *testing.T) {
 	expected = uint(8)
 	if actual != expected {
 		t.Errorf("Expected %d but got %d!\n", expected, actual)
+	}
+}
+func TestRule1(t *testing.T) {
+	grid := NewGrid(4, 1, 1, 0, 0)
+	actualNewGrid := runGeneration(grid)
+	expectedNewGrid := NewGrid(4, 0, 0)
+	if reflect.DeepEqual(actualNewGrid, expectedNewGrid) {
+		t.Errorf("Expected %v but got %v!\n", expectedNewGrid, actualNewGrid)
 	}
 }
