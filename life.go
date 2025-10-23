@@ -31,13 +31,17 @@ func b2i(b bool) uint {
 	return 0
 }
 func countAliveNeighbours(grid Grid, x uint, y uint) uint {
-	count := 0
+	s := grid.size - 1
 	if grid.size == 1 {
-		return uint(count)
+		return uint(0)
 	}
-	if x == 0 && y == 0 {
+	if x == 0 && y == 0 { //top left corner
 		return b2i(grid.data[x][y+1]) + b2i(grid.data[x+1][y]) + b2i(grid.data[x+1][y+1])
 	}
+	if x == 0 && y == s { //top right corner
+		return b2i(grid.data[x][y-1]) + b2i(grid.data[x+1][y-1]) + b2i(grid.data[x+1][y])
+	}
+
 	return 0
 }
 func runGeneration(g Grid) Grid {
