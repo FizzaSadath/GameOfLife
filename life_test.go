@@ -337,3 +337,11 @@ func TestRule3(t *testing.T) { // Any live cell with more than three live neighb
 		t.Errorf("Expected %v but got %v!\n", expectedNewGrid, actualNewGrid)
 	}
 }
+func TestRule4(t *testing.T) {
+	grid := NewGrid(4, 1, 1, 0, 0, 2, 0, 2, 1, 2, 2)
+	actualNewGrid := runGeneration(grid)
+	expectedNewGrid := NewGrid(4, 2, 0, 2, 1, 2, 2, 1, 2, 3, 1)
+	if !reflect.DeepEqual(actualNewGrid, expectedNewGrid) {
+		t.Errorf("Expected %v but got %v!\n", expectedNewGrid, actualNewGrid)
+	}
+}
