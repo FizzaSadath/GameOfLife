@@ -1,6 +1,9 @@
 package main
 
-import "testing"
+import (
+	"fmt"
+	"testing"
+)
 
 func TestNewGrid(t *testing.T) {
 	grid := NewGrid(3)
@@ -26,8 +29,18 @@ func TestDisplay(t *testing.T) {
 	grid.data[0][0] = true
 	grid.data[1][1] = true
 	actual := Display(grid)
-	expected := "*   \n  * "
+	expected := "* . \n. * \n"
+	fmt.Println(expected)
 	if actual != expected {
 		t.Errorf("Expected %s but got %s!\n", expected, actual)
 	}
+}
+func TestCountSingleGrid(t *testing.T) {
+	grid := NewGrid(1)
+	actual := countAliveNeighbours(grid, 0, 0)
+	expected := uint(0)
+	if actual != expected {
+		t.Errorf("Expected %d but got %d!\n", expected, actual)
+	}
+
 }
