@@ -24,10 +24,19 @@ func NewGrid(size uint, live ...int) Grid {
 
 	return grid
 }
+func b2i(b bool) uint {
+	if b {
+		return 1
+	}
+	return 0
+}
 func countAliveNeighbours(grid Grid, x uint, y uint) uint {
 	count := 0
 	if grid.size == 1 {
 		return uint(count)
+	}
+	if x == 0 && y == 0 {
+		return b2i(grid.data[x][y+1]) + b2i(grid.data[x+1][y]) + b2i(grid.data[x+1][y+1])
 	}
 	return 0
 }
