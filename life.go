@@ -1,6 +1,9 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"time"
+)
 
 type Grid struct {
 	size uint
@@ -70,24 +73,23 @@ func runGeneration(grid Grid) Grid {
 		for j := 0; j < int(grid.size); j++ {
 			aliveNeighbours := countAliveNeighbours(grid, uint(i), uint(j))
 
-			// 	Any live cell with fewer than two live neighbors dies (underpopulation).
-			if grid.data[i][j] && aliveNeighbours < uint(2) {
-				ret.data[i][j] = false
-			}
-			// Any live cell with two or three live neighbors lives on.
-			if grid.data[i][j] && (aliveNeighbours == 2 || aliveNeighbours == 3) {
-				ret.data[i][j] = true
-			}
-			// Any live cell with more than three live neighbors dies (overpopulation).
-			if grid.data[i][j] && aliveNeighbours > uint(3) {
-				ret.data[i][j] = false
-			}
-			// Any dead cell with exactly three live neighbors becomes alive (reproduction).
-			if !grid.data[i][j] && aliveNeighbours == uint(3) {
-				ret.data[i][j] = true
+			if grid.data[i][j] {
+				if aliveNeighbours < uint(2) {
+					ret.data[i][j] = false //Any live cell with fewer than two live neighbors dies (underpopulation).
+				} else if aliveNeighbours == 2 || aliveNeighbours == 3 {
+					ret.data[i][j] = true //Any live cell with two or three live neighbours lives on.
+				} else if aliveNeighbours > uint(3) {
+					ret.data[i][j] = false // Any live cell with more than three live neighbors dies (overpopulation).
+				}
+
+			} else {
+				if aliveNeighbours == uint(3) {
+					ret.data[i][j] = true // Any dead cell with exactly three live neighbors becomes alive (reproduction).
+
+				}
+
 			}
 		}
-
 	}
 	return ret
 }
@@ -108,18 +110,15 @@ func Display(grid Grid) string {
 }
 
 func main() {
-	fmt.Println("Welcome to Game of Life!")
-	grid := NewGrid(3)
-	grid.data[0][0] = true
-	grid.data[2][2] = true
-	fmt.Println(grid.data)
+	//fmt.Println("Welcome to Game of Life!")
+	grid := NewGrid(4, 0, 0, 1, 1, 2, 0, 2, 1, 2, 2)
 	//Initialize alive cells
 	fmt.Print(Display(grid))
 
-	// for {
-
-	// 	nextGeneration := runGeneration(grid)
-	// 	fmt.Print(Display(nextGeneration))
-	// 	//sleep
-	// }
+	for {
+		fmt.Print("\033[H\033[2J") //clear screen
+		fmt.Print(Display(grid))
+		time.Sleep(2 * time.Second)
+		grid = runGeneration(grid)
+	}
 }
