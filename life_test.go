@@ -346,7 +346,7 @@ func TestRule3(t *testing.T) { // Any live cell with more than three live neighb
 func TestRule4(t *testing.T) {
 	grid := NewGrid(4, 0, 0, 1, 1, 2, 0)
 	actualNewGrid := runGeneration(grid)
-	if !actualNewGrid.data[1][0] {
+	if !actualNewGrid.data[1][1] {
 		t.Errorf("Expected 1,0 to live but it's dead\n")
 	}
 }

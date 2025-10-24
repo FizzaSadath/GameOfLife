@@ -111,14 +111,14 @@ func Display(grid Grid) string {
 
 func main() {
 	//fmt.Println("Welcome to Game of Life!")
-	grid := NewGrid(4, 0, 0, 1, 1, 2, 0, 2, 1, 2, 2)
+	grid := NewGrid(8, 0, 0, 1, 1, 2, 0, 2, 1, 2, 2)
 	//Initialize alive cells
-	fmt.Print(Display(grid))
+	//fmt.Print(Display(grid))
 
 	for {
-		fmt.Print("\033[H\033[2J") //clear screen
+		fmt.Print("\033[H\033[2J\033[3J") //clear screen
 		fmt.Print(Display(grid))
-		time.Sleep(2 * time.Second)
+		time.Sleep(1 * time.Second)
 		grid = runGeneration(grid)
 	}
 }
